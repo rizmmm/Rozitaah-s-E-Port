@@ -1,16 +1,13 @@
+
 // ========================================
 // ROZITAH'S E-PORTFOLIO
-// CREATIVE TECHNOLOGY
 // ========================================
 
-
-// ELEMENTS
 const introScreen = document.getElementById("introScreen");
 const enterButton = document.getElementById("enterButton");
 const siteShell = document.getElementById("siteShell");
 
 const musicToggle = document.getElementById("musicToggle");
-const musicStatus = document.getElementById("musicStatus");
 
 const navLinks = document.querySelectorAll(".nav-link");
 const sectionButtons = document.querySelectorAll("[data-section]");
@@ -18,77 +15,78 @@ const pageSections = document.querySelectorAll(".page-section");
 
 
 // ========================================
-// INTRO SCREEN
+// ENTER PORTFOLIO
 // ========================================
 
-enterButton.addEventListener("click", () => {
+let portfolioEntered = false;
 
-  // Hide intro screen
-  introScreen.classList.add("hidden");
+enterButton.addEventListener("click", function () {
 
-  // Show main website
-  siteShell.classList.add("visible");
-  siteShell.setAttribute("aria-hidden", "false");
+    portfolioEntered = true;
 
-  // Start background music
-  startMusic();
+    // Hide intro screen
+    introScreen.classList.add("hidden");
+
+    // Show portfolio
+    siteShell.classList.add("visible");
+    siteShell.setAttribute("aria-hidden", "false");
+
+    // Open Home section
+    showSection("home");
+
+    // Start music if YouTube is ready
+    startMusic();
 
 });
 
 
 // ========================================
-// SECTION NAVIGATION
+// NAVIGATION
 // ========================================
 
 function showSection(sectionId) {
 
-  // Hide all sections
-  pageSections.forEach(section => {
-    section.classList.remove("active-section");
-  });
+    pageSections.forEach(section => {
+        section.classList.remove("active-section");
+    });
 
-  // Show selected section
-  const selectedSection = document.getElementById(sectionId);
+    const selectedSection = document.getElementById(sectionId);
 
-  if (selectedSection) {
-    selectedSection.classList.add("active-section");
-  }
+    if (selectedSection) {
+        selectedSection.classList.add("active-section");
+    }
 
-  // Update navigation buttons
-  navLinks.forEach(link => {
+    navLinks.forEach(link => {
 
-    link.classList.toggle(
-      "active",
-      link.dataset.section === sectionId
-    );
+        link.classList.toggle(
+            "active",
+            link.dataset.section === sectionId
+        );
 
-  });
+    });
 
-  // Scroll to top
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
 }
 
 
-// Navigation button events
+// Navigation buttons
 sectionButtons.forEach(button => {
 
-  button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
 
-    const sectionId = button.dataset.section;
+        showSection(this.dataset.section);
 
-    showSection(sectionId);
-
-  });
+    });
 
 });
 
 
 // ========================================
-// BACKGROUND MUSIC - YOUTUBE
+// YOUTUBE BACKGROUND MUSIC
 // ========================================
 
 let player;
@@ -98,7 +96,7 @@ let musicPlaying = false;
 const youtubeVideoId = "i0Vbb251uTI";
 
 
-// Load YouTube IFrame API
+// Load YouTube API
 const youtubeScript = document.createElement("script");
 
 youtubeScript.src = "https://www.youtube.com/iframe_api";
@@ -106,113 +104,112 @@ youtubeScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(youtubeScript);
 
 
-// YouTube API callback
-function onYouTubeIframeAPIReady() {
+// YouTube API ready callback
+window.onYouTubeIframeAPIReady = function () {
 
-  player = new YT.Player("youtubePlayer", {
+    player = new YT.Player("youtubePlayer", {
 
-    height: "1",
-    width: "1",
+        height: "1",
+        width: "1",
 
-    videoId: youtubeVideoId,
+        videoId: youtubeVideoId,
 
-    playerVars: {
-      autoplay: 0,
-      controls: 0,
-      loop: 1,
-      playlist: youtubeVideoId,
-      playsinline: 1
-    },
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: youtubeVideoId,
+            playsinline: 1
+        },
 
-    events: {
+        events: {
 
-      onReady: function () {
+            onReady: function (event) {
 
-        playerReady = true;
+                playerReady = true;
 
-        player.setVolume(25);
+                event.target.setVolume(25);
 
-      },
+                // Start music if the user already entered
+                if (portfolioEntered) {
+                    startMusic();
+                }
 
-      onStateChange: function (event) {
+            },
 
-        // Keep music looping
-        if (event.data === YT.PlayerState.ENDED) {
+            onStateChange: function (event) {
 
-          player.playVideo();
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicPlaying = true;
+                    updateMusicButton();
+                }
+
+                if (event.data === YT.PlayerState.PAUSED) {
+                    musicPlaying = false;
+                    updateMusicButton();
+                }
+
+                if (event.data === YT.PlayerState.ENDED) {
+                    player.playVideo();
+                }
+
+            }
 
         }
 
-      }
+    });
 
-    }
-
-  });
-
-}
+};
 
 
-// Start music after entering portfolio
+// Start music
 function startMusic() {
 
-  if (!playerReady || !player) {
-    return;
-  }
-
-  player.setVolume(25);
-  player.playVideo();
-
-  musicPlaying = true;
-
-  updateMusicButton();
-
-}
-
-
-// ========================================
-// MUSIC ON / OFF BUTTON
-// ========================================
-
-musicToggle.addEventListener("click", () => {
-
-  if (!playerReady || !player) {
-    return;
-  }
-
-  if (musicPlaying) {
-
-    player.pauseVideo();
-
-    musicPlaying = false;
-
-  } else {
+    if (!playerReady || !player) {
+        return;
+    }
 
     player.setVolume(25);
     player.playVideo();
 
-    musicPlaying = true;
+}
 
-  }
 
-  updateMusicButton();
+// ========================================
+// MUSIC TOGGLE
+// ========================================
+
+musicToggle.addEventListener("click", function () {
+
+    if (!playerReady || !player) {
+        return;
+    }
+
+    if (musicPlaying) {
+
+        player.pauseVideo();
+
+    } else {
+
+        player.setVolume(25);
+        player.playVideo();
+
+    }
 
 });
 
 
-// Update music button appearance
 function updateMusicButton() {
 
-  if (musicPlaying) {
+    if (musicPlaying) {
 
-    musicStatus.textContent = "Music On";
-    musicToggle.innerHTML = '♫ <span id="musicStatus">Music On</span>';
+        musicToggle.innerHTML = '♫ <span>Music On</span>';
 
-  } else {
+    } else {
 
-    musicStatus.textContent = "Music Off";
-    musicToggle.innerHTML = '♫ <span id="musicStatus">Music Off</span>';
+        musicToggle.innerHTML = '♫ <span>Music Off</span>';
 
-  }
+    }
 
 }
 
@@ -225,44 +222,42 @@ const butterflyLayer = document.getElementById("butterflyLayer");
 
 function createButterflies() {
 
-  const butterflyCount = 14;
+    if (!butterflyLayer) return;
 
-  for (let i = 0; i < butterflyCount; i++) {
+    const butterflyCount = 14;
 
-    const butterfly = document.createElement("span");
-
-    butterfly.classList.add("butterfly");
-
-    // Random position
-    butterfly.style.left = Math.random() * 100 + "%";
-    butterfly.style.top = Math.random() * 100 + "%";
-
-    // Random animation timing
-    butterfly.style.animationDelay =
-      Math.random() * 10 + "s";
-
-    butterfly.style.animationDuration =
-      (8 + Math.random() * 10) + "s";
-
-    // Random size
-    const size = 14 + Math.random() * 15;
-
-    butterfly.style.width = size + "px";
-    butterfly.style.height = size + "px";
-
-    // Random color
     const colors = [
-      "#B9A8F0",
-      "#70DDF5",
-      "#D7C4FF"
+        "#B9A8F0",
+        "#70DDF5",
+        "#D7C4FF"
     ];
 
-    butterfly.style.color =
-      colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < butterflyCount; i++) {
 
-    butterflyLayer.appendChild(butterfly);
+        const butterfly = document.createElement("span");
 
-  }
+        butterfly.classList.add("butterfly");
+
+        butterfly.style.left = Math.random() * 100 + "%";
+        butterfly.style.top = Math.random() * 100 + "%";
+
+        butterfly.style.animationDelay =
+            Math.random() * 10 + "s";
+
+        butterfly.style.animationDuration =
+            (8 + Math.random() * 10) + "s";
+
+        const size = 14 + Math.random() * 15;
+
+        butterfly.style.width = size + "px";
+        butterfly.style.height = size + "px";
+
+        butterfly.style.color =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        butterflyLayer.appendChild(butterfly);
+
+    }
 
 }
 
@@ -270,8 +265,7 @@ createButterflies();
 
 
 // ========================================
-// INITIAL WEBSITE STATE
+// INITIAL STATE
 // ========================================
 
-// Show Home section by default
 showSection("home");
