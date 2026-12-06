@@ -1,1 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a3a">
 
+  <title>My Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Sofia+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Decorative Electro butterflies -->
+  <div class="butterfly-layer" id="butterflyLayer" aria-hidden="true"></div>
+
+  <!-- INTRO SCREEN -->
+  <section class="intro-screen" id="introScreen">
+    <div class="intro-card">
+
+      <p class="eyebrow">A little world of</p>
+
+      <h1>My Portfolio</h1>
+
+      <p class="intro-copy">
+        A collection of my experiences, memories, and journey.
+      </p>
+
+      <button class="primary-button" id="enterButton">
+        Enter Portfolio <span>✦</span>
+      </button>
+
+      <p class="music-note">
+        Soundtrack begins when you enter
+      </p>
+
+    </div>
+  </section>
+
+  <!-- YOUTUBE MUSIC PLAYER -->
+  <div id="youtubePlayer" class="youtube-player" aria-hidden="true"></div>
+
+  <!-- MAIN WEBSITE -->
+  <main class="site-shell" id="siteShell" aria-hidden="true">
+
+    <!-- NAVIGATION BAR -->
+    <header class="site-header">
+
+      <a class="brand" href="#home" data-section="home">
+        MY PORTFOLIO<span>✦</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+
+        <button class="nav-link active" data-section="home">
+          Home
+        </button>
+
+        <button class="nav-link" data-section="about">
+          About Me
+        </button>
+
+        <button class="nav-link" data-section="journey">
+          My Journey
+        </button>
+
+        <button class="nav-link" data-section="activities">
+          Activities
+        </button>
+
+      </nav>
+
+      <button class="music-toggle" id="musicToggle" aria-label="Toggle music" title="Toggle music">
+        ♫ <span id="musicStatus">Music On</span>
+      </button>
+
+    </header>
+
+
+    <!-- HOME SECTION -->
+    <section class="page-section hero-section active-section" id="home">
+
+      <div class="hero-content glass-panel">
+
+        <p class="eyebrow">
+          Welcome to my little corner
+        </p>
+
+        <h2>
+          Hello, I'm <span class="accent-text">[Your Name]</span>!
+        </h2>
+
+        <p class="hero-description">
+          Welcome to my personal portfolio. Explore my story,
+          the experiences that shaped me, and the activities
+          I've been part of.
+        </p>
+
+        <button class="primary-button" data-section="about">
+          Get to know me <span>✦</span>
+        </button>
+
+      </div>
+
+      <div class="hero-caption">
+        ✧ learning • growing • discovering ✧
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT ME SECTION -->
+    <section class="page-section content-section" id="about">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">A little introduction</p>
+
+        <h2>About Me</h2>
+
+      </div>
+
+
+      <div class="about-layout">
+
+        <!-- PROFILE PHOTO -->
+        <div class="profile-panel glass-panel">
+
+          <div class="profile-photo-wrap">
+
+            <!-- Replace with your profile photo -->
+            <img
+              src="images/profile.jpg"
+              alt="My profile photo"
+              class="profile-photo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            >
+
+            <div class="image-placeholder profile-placeholder">
+              Add your<br>profile photo
+            </div>
+
+          </div>
+
+          <h3>[Your Name]</h3>
+
+          <p class="profile-subtitle">
+            Student • Learner • Dreamer
+          </p>
+
+        </div>
+
+
+        <!-- ABOUT ME DESCRIPTION -->
+        <div class="about-copy glass-panel">
+
+          <h3>Who am I?</h3>
+
+          <p>
+            Hi! I'm [Your Name]. I'm a student who enjoys
+            learning new things, exploring my interests,
+            and making meaningful memories along the way.
+          </p>
+
+          <p>
+            This portfolio is a small glimpse of who I am,
+            what I've experienced, and how I've grown.
+            I'm always looking forward to learning,
+            improving, and trying something new.
+          </p>
+
+
+          <div class="about-details">
+
+            <!-- INTERESTS -->
+            <div>
+
+              <h4>My Interests</h4>
+
+              <p>
+                [Write about your hobbies, favorite subjects,
+                games, music, or other interests.]
+              </p>
+
+            </div>
+
+
+            <!-- SOCIAL MEDIA LINKS -->
+            <div>
+
+              <h4>Find Me Online</h4>
+
+              <div class="social-links">
+
+                <!-- Replace # with your actual profile links -->
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                  Instagram ↗
+                </a>
+
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                  Facebook ↗
+                </a>
+
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                  Other ↗
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MY JOURNEY SECTION -->
+    <section class="page-section content-section" id="journey">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">Every step matters</p>
+
+        <h2>My Journey</h2>
+
+        <p class="section-intro">
+          The experiences, lessons, and moments
+          that have helped me grow.
+        </p>
+
+      </div>
+
+
+      <div class="timeline">
+
+        <article class="timeline-item glass-panel">
+
+          <span class="timeline-marker">✦</span>
+
+          <p class="timeline-date">
+            [Year / Grade Level]
+          </p>
+
+          <h3>A New Beginning</h3>
+
+          <p>
+            [Write about an important beginning,
+            adjustment, or memorable experience.]
+          </p>
+
+        </article>
+
+
+        <article class="timeline-item glass-panel">
+
+          <span class="timeline-marker">✦</span>
+
+          <p class="timeline-date">
+            [Year / Grade Level]
+          </p>
+
+          <h3>Learning and Discovering</h3>
+
+          <p>
+            [Describe something new you learned,
+            a challenge you faced, or a skill you developed.]
+          </p>
+
+        </article>
+
+
+        <article class="timeline-item glass-panel">
+
+          <span class="timeline-marker">✦</span>
+
+          <p class="timeline-date">
+            Present
+          </p>
+
+          <h3>Still Growing</h3>
+
+          <p>
+            [Share what you're working toward
+            and what you hope to experience next.]
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ACTIVITIES SECTION -->
+    <section class="page-section content-section" id="activities">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">Moments worth remembering</p>
+
+        <h2>Activities</h2>
+
+        <p class="section-intro">
+          A gallery of activities and experiences
+          I've been part of.
+        </p>
+
+      </div>
+
+
+      <div class="activities-grid">
+
+        <!-- ACTIVITY 1 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-1.jpg"
+            alt="Activity 1"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 1
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ACTIVITY 2 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-2.jpg"
+            alt="Activity 2"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 2
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ACTIVITY 3 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-3.jpg"
+            alt="Activity 3"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 3
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ACTIVITY 4 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-4.jpg"
+            alt="Activity 4"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 4
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ACTIVITY 5 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-5.jpg"
+            alt="Activity 5"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 5
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ACTIVITY 6 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-6.jpg"
+            alt="Activity 6"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 6
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ACTIVITY 7 -->
+        <article class="activity-card glass-panel">
+
+          <img
+            src="images/activity-7.jpg"
+            alt="Activity 7"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+
+          <div class="image-placeholder activity-placeholder">
+            Photo 7
+          </div>
+
+          <div class="activity-info">
+
+            <h3>[Activity Title]</h3>
+
+            <p>
+              [Write a short description of this activity.]
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+      Made with curiosity and a little bit of magic
+      <span>✦</span>
+
+    </footer>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
